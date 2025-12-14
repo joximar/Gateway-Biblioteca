@@ -1,0 +1,39 @@
+@host = http://localhost:8080
+
+GET {{host}}/books HTTP/1.1
+###
+
+GET {{host}}/books/6 HTTP/1.1
+###
+
+POST  {{host}}/books HTTP/1.1
+Content-Type: application/json
+
+{
+    "title": "Tradiciones Peruanas",
+    "author": "Ricardo Palma",
+    "year": 1965,
+    "ISBN": "159753",
+    "stock": 6,
+    "isActive": true
+}
+###
+
+PUT   {{host}}/books/6 HTTP/1.1
+Content-Type: application/json
+
+{
+    "id":6,
+    "title": "Tradiciones Peruanas",
+    "author": "Ricardo P.",
+    "year": 1965,
+    "ISBN": "159753",
+    "stock": 10,
+    "isActive": true
+}
+
+
+###
+
+DELETE   {{host}}/books/6 HTTP/1.1
+###
